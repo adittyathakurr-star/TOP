@@ -1,0 +1,566 @@
+:root {
+    --bg-dark: #0f172a;
+    --neon-blue: #06b6d4;
+    --neon-blue-glow: rgba(6, 182, 212, 0.4);
+    --neon-green: #10b981;
+    --neon-green-glow: rgba(16, 185, 129, 0.4);
+    --text-main: #f8fafc;
+    --text-muted: #94a3b8;
+    --glass-bg: rgba(30, 41, 59, 0.45);
+    --glass-border: rgba(255, 255, 255, 0.08);
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    -webkit-tap-highlight-color: transparent;
+}
+
+body {
+    background-color: var(--bg-dark);
+    color: var(--text-main);
+    min-height: 100vh;
+    overflow-x: hidden;
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* Background Particle Canvas Space */
+#particleCanvas {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    z-index: 1;
+    pointer-events: none;
+}
+
+/* Central Application Shell Viewport */
+.app-container {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    max-width: 1200px;
+    padding: 20px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* Base Panel Screen Management Controls */
+section {
+    display: none;
+    width: 100%;
+    animation: fadeIn 0.5s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+
+section.active {
+    display: block;
+}
+
+.auth-panel {
+    max-width: 480px;
+    margin: 0 auto;
+}
+
+/* University Typography Header */
+.univ-header {
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+.univ-logo {
+    font-size: 2.5rem;
+    color: var(--neon-blue);
+    text-shadow: 0 0 15px var(--neon-blue-glow);
+    margin-bottom: 8px;
+    animation: pulse 2s infinite ease-in-out;
+}
+
+.univ-header h2 {
+    font-size: 1.4rem;
+    letter-spacing: 2px;
+    font-weight: 700;
+}
+
+.subtitle {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-top: 4px;
+}
+
+/* Premium Glassmorphism Panel Design */
+.glass-card {
+    background: var(--glass-bg);
+    backdrop-filter: blur(16px) saturate(120%);
+    -webkit-backdrop-filter: blur(16px) saturate(120%);
+    border: 1px solid var(--glass-border);
+    border-radius: 16px;
+    padding: 30px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+    position: relative;
+    overflow: hidden;
+}
+
+.card-badge {
+    position: absolute;
+    top: 0;
+    right: 25px;
+    background: rgba(6, 182, 212, 0.15);
+    color: var(--neon-blue);
+    border: 1px solid var(--neon-blue);
+    border-top: none;
+    font-size: 0.65rem;
+    font-weight: bold;
+    padding: 5px 10px;
+    border-radius: 0 0 6px 6px;
+    letter-spacing: 1px;
+}
+
+.card-badge.badge-green {
+    background: rgba(16, 185, 129, 0.15);
+    color: var(--neon-green);
+    border-color: var(--neon-green);
+}
+
+.glass-card h3 {
+    font-size: 1.5rem;
+    margin-bottom: 6px;
+    font-weight: 600;
+}
+
+.card-desc {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    margin-bottom: 25px;
+}
+
+/* Modern Input Styling */
+.form-group {
+    margin-bottom: 20px;
+}
+
+label {
+    display: block;
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--text-muted);
+    margin-bottom: 8px;
+    font-weight: 600;
+}
+
+input {
+    width: 100%;
+    background: rgba(15, 23, 42, 0.6);
+    border: 1px solid var(--glass-border);
+    border-radius: 8px;
+    padding: 12px 16px;
+    color: #fff;
+    font-size: 1rem;
+    transition: all 0.3s ease;
+}
+
+input:focus {
+    outline: none;
+    border-color: var(--neon-blue);
+    box-shadow: 0 0 12px rgba(6, 182, 212, 0.25);
+}
+
+/* High Tech Hardware Action Buttons */
+.btn {
+    width: 100%;
+    padding: 14px;
+    border-radius: 8px;
+    font-size: 0.95rem;
+    font-weight: bold;
+    cursor: pointer;
+    border: none;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.btn-blue {
+    background: var(--neon-blue);
+    color: #000;
+    box-shadow: 0 4px 15px var(--neon-blue-glow);
+}
+
+.btn-blue:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(6, 182, 212, 0.6);
+}
+
+.btn-green {
+    background: var(--neon-green);
+    color: #000;
+    box-shadow: 0 4px 15px var(--neon-green-glow);
+}
+
+.btn-green:hover:not(.disabled) {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(16, 185, 129, 0.6);
+}
+
+.btn-outline {
+    background: transparent;
+    border: 1px solid var(--glass-border);
+    color: var(--text-muted);
+}
+
+.btn-outline:hover {
+    border-color: var(--text-main);
+    color: var(--text-main);
+}
+
+.btn.disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+    box-shadow: none;
+}
+
+/* ================= SCREEN 2 BIOMETRIC HUD CAMERA ================= */
+.hud-camera-wrapper {
+    width: 100%;
+    aspect-ratio: 4/3;
+    background: #020617;
+    border-radius: 12px;
+    position: relative;
+    overflow: hidden;
+    margin-bottom: 25px;
+    border: 1px solid rgba(6, 182, 212, 0.2);
+}
+
+#webcam, #faceMeshOverlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+#faceMeshOverlay {
+    z-index: 3;
+}
+
+/* Scanning Overlay VFX Matrix */
+.scan-line {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 4px;
+    background: linear-gradient(to bottom, transparent, var(--neon-blue));
+    z-index: 4;
+    opacity: 0.7;
+    animation: sweep 2.5s infinite linear;
+    pointer-events: none;
+}
+
+/* Cybernetic Frame HUD Markers */
+.hud-element {
+    position: absolute;
+    width: 15px;
+    height: 15px;
+    border: 3px solid var(--neon-blue);
+    z-index: 5;
+    pointer-events: none;
+    filter: drop-shadow(0 0 5px var(--neon-blue));
+}
+.corner-tl { top: 10px; left: 10px; border-right: none; border-bottom: none; }
+.corner-tr { top: 10px; right: 10px; border-left: none; border-bottom: none; }
+.corner-bl { bottom: 10px; left: 10px; border-right: none; border-top: none; }
+.corner-br { bottom: 10px; right: 10px; border-left: none; border-top: none; }
+
+/* Dynamic Async Status Items */
+.status-box {
+    background: rgba(15, 23, 42, 0.8);
+    border: 1px solid var(--glass-border);
+    border-radius: 8px;
+    padding: 15px;
+    margin-bottom: 20px;
+}
+
+.status-item {
+    font-size: 0.85rem;
+    margin-bottom: 8px;
+    display: flex;
+    align-items: center;
+    color: var(--text-muted);
+}
+.status-item:last-child { margin-bottom: 0; }
+
+.status-item::before {
+    content: '';
+    display: inline-block;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    margin-right: 12px;
+    background: #334155;
+}
+
+.status-item.loading::before {
+    background: var(--neon-blue);
+    box-shadow: 0 0 8px var(--neon-blue);
+    animation: blip 1s infinite alternate;
+}
+.status-item.loading { color: var(--text-main); }
+
+.status-item.verified::before {
+    background: var(--neon-green);
+    box-shadow: 0 0 8px var(--neon-green);
+}
+.status-item.verified { color: var(--neon-green); font-weight: 600; }
+
+/* ================= SCREEN 3 MAIN VOTING SYSTEM ================= */
+.dashboard-panel {
+    max-width: 1100px;
+    margin: 0 auto;
+}
+
+.dash-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 25px;
+    margin-bottom: 35px;
+}
+
+.user-meta {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.status-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+}
+.status-dot.green {
+    background: var(--neon-green);
+    box-shadow: 0 0 10px var(--neon-green);
+}
+
+.node-id {
+    font-size: 0.85rem;
+    font-weight: bold;
+    letter-spacing: 1px;
+}
+
+#walletAddr {
+    font-family: monospace;
+    color: var(--text-muted);
+    font-size: 0.75rem;
+}
+
+.timer-box {
+    text-align: right;
+}
+.timer-box small {
+    font-size: 0.65rem;
+    color: var(--text-muted);
+    letter-spacing: 1px;
+}
+#countdownTimer {
+    font-size: 1.3rem;
+    font-weight: 800;
+    color: var(--neon-blue);
+    text-shadow: 0 0 10px var(--neon-blue-glow);
+    font-family: monospace;
+}
+
+.dashboard-main-title {
+    margin-bottom: 30px;
+}
+.dashboard-main-title h2 { font-size: 1.8rem; margin-bottom: 6px; }
+.dashboard-main-title p { color: var(--text-muted); font-size: 0.95rem; }
+
+/* Structural Cards Grid system Layout */
+.candidates-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 25px;
+    margin-bottom: 40px;
+}
+
+.candidate-card {
+    text-align: center;
+    padding: 30px 20px;
+    transition: transform 0.3s ease, border-color 0.3s ease;
+}
+
+.candidate-card:hover {
+    transform: translateY(-5px);
+    border-color: rgba(6, 182, 212, 0.3);
+    background: rgba(30, 41, 59, 0.6);
+}
+
+.profile-area {
+    position: relative;
+    width: 90px;
+    height: 90px;
+    margin: 0 auto 20px;
+}
+
+.avatar-placeholder {
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(135deg, #1e1b4b, #2e1065);
+    border-radius: 50%;
+    border: 2px solid var(--neon-blue);
+    box-shadow: 0 0 15px rgba(6, 182, 212, 0.2);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-weight: bold;
+    font-size: 1.5rem;
+    color: #fff;
+}
+.avatar-placeholder.color-b { background: linear-gradient(135deg, #064e3b, #022c22); border-color: var(--neon-green); }
+.avatar-placeholder.color-c { background: linear-gradient(135deg, #7c2d12, #4c1d95); }
+
+.party-seal {
+    position: absolute;
+    bottom: 0;
+    right: 0;
+    background: #0f172a;
+    border: 1px solid var(--glass-border);
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 0.9rem;
+}
+
+.candidate-card h4 { font-size: 1.3rem; margin-bottom: 4px; }
+.party-name { font-size: 0.8rem; color: var(--text-muted); margin-bottom: 25px; }
+
+.btn-vote {
+    background: transparent;
+    border: 1px solid var(--neon-blue);
+    color: var(--neon-blue);
+}
+.candidate-card:hover .btn-vote {
+    background: var(--neon-blue);
+    color: #000;
+    box-shadow: 0 4px 15px var(--neon-blue-glow);
+}
+
+.blockchain-footer {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.75rem;
+    color: var(--text-muted);
+    border-top: 1px solid var(--glass-border);
+    padding-top: 20px;
+}
+
+/* ================= SCREEN 4 RECONCILIATION SUCCESS ================= */
+.success-card {
+    text-align: center;
+    border-color: rgba(16, 185, 129, 0.3);
+}
+
+.success-ring {
+    width: 70px;
+    height: 70px;
+    border-radius: 50%;
+    background: rgba(16, 185, 129, 0.1);
+    border: 2px solid var(--neon-green);
+    box-shadow: 0 0 20px var(--neon-green-glow);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: 10px auto 25px;
+}
+
+.success-check {
+    font-size: 2rem;
+    color: var(--neon-green);
+    font-weight: bold;
+}
+
+.receipt-box {
+    background: rgba(15, 23, 42, 0.8);
+    border: 1px solid var(--glass-border);
+    border-radius: 10px;
+    padding: 20px;
+    text-align: left;
+    margin-bottom: 30px;
+}
+
+.receipt-row {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.85rem;
+    margin-bottom: 12px;
+    border-bottom: 1px dashed rgba(255, 255, 255, 0.05);
+    padding-bottom: 12px;
+}
+.receipt-row.vertical {
+    flex-direction: column;
+    gap: 8px;
+    border-bottom: none;
+    margin-bottom: 0;
+    padding-bottom: 0;
+}
+
+.receipt-row span:first-child { color: var(--text-muted); }
+.txt-neon-green { color: var(--neon-green); font-weight: bold; }
+.txt-white { color: #fff; font-weight: bold; }
+
+.hash-display {
+    background: #020617;
+    padding: 10px;
+    border-radius: 6px;
+    font-family: monospace;
+    font-size: 0.75rem;
+    color: var(--neon-blue);
+    word-break: break-all;
+    border: 1px solid rgba(6, 182, 212, 0.1);
+}
+
+/* ================= HARDWARE KEYFRAME ANIMATIONS ================= */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px) scale(0.98); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@keyframes sweep {
+    0% { top: 0%; }
+    50% { top: 100%; }
+    100% { top: 0%; }
+}
+
+@keyframes pulse {
+    0%, 100% { filter: drop-shadow(0 0 10px var(--neon-blue-glow)); }
+    50% { filter: drop-shadow(0 0 20px rgba(6, 182, 212, 0.8)); }
+}
+
+@keyframes blip {
+    from { opacity: 0.4; }
+    to { opacity: 1; filter: drop-shadow(0 0 6px var(--neon-blue)); }
+}
+
+/* ================= MOBILE RESPONSIVE MEDIA STYLES ================= */
+@media (max-width: 768px) {
+    body { padding: 10px; }
+    .glass-card { padding: 20px; }
+    .dash-header { flex-direction: column; gap: 15px; text-align: center; }
+    .timer-box { text-align: center; }
+    .candidates-grid { grid-template-columns: 1fr; }
+    .univ-header h2 { font-size: 1.2rem; }
+}

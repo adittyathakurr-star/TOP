@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NEO-VOTE // Secure AI Blockchain Voting System</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Background Canvas for Simulated Particle Web -->
+    <canvas id="particleCanvas"></canvas>
+
+    <div class="app-container">
+        
+        <!-- ================= SCREEN 1: LOGIN ================= -->
+        <section id="screenLogin" class="auth-panel active">
+            <div class="univ-header">
+                <div class="univ-logo">⚡</div>
+                <h2>APEX STATE UNIVERSITY</h2>
+                <p class="subtitle">Department of Computer Science & Cryptography</p>
+            </div>
+            
+            <div class="glass-card">
+                <div class="card-badge">SECURE PORTAL ENTRY</div>
+                <h3>Voter Authentication</h3>
+                <p class="card-desc">Enter your credentials to initiate cryptographic validation.</p>
+                
+                <div class="form-group">
+                    <label>Voter National ID</label>
+                    <input type="text" placeholder="e.g., VID-9082-NX" value="VID-7742-ALPHA">
+                </div>
+                
+                <div class="form-group">
+                    <label>Security Access Pin / OTP</label>
+                    <input type="password" placeholder="••••••••" value="123456">
+                </div>
+                
+                <button class="btn btn-blue" onclick="navigateTo('screenBiometric'); startWebcam();">
+                    Authenticate Identity
+                </button>
+            </div>
+        </section>
+
+        <!-- ================= SCREEN 2: BIOMETRIC SCAN ================= -->
+        <section id="screenBiometric" class="auth-panel">
+            <div class="glass-card scanner-card">
+                <div class="card-badge badge-green">AI SURVEILLANCE MODULE</div>
+                <h3>Liveness Verification</h3>
+                <p class="card-desc">AI engine is confirming physical presence and tracking structural facial landmarks.</p>
+                
+                <!-- Futuristic HUD Camera Frame -->
+                <div class="hud-camera-wrapper">
+                    <div class="hud-element corner-tl"></div>
+                    <div class="hud-element corner-tr"></div>
+                    <div class="hud-element corner-bl"></div>
+                    <div class="hud-element corner-br"></div>
+                    
+                    <div class="scan-line"></div>
+                    
+                    <!-- Live Camera Feed & Simulated Mesh Overlay -->
+                    <video id="webcam" autoplay playsinline muted></video>
+                    <canvas id="faceMeshOverlay"></canvas>
+                </div>
+
+                <div class="status-box">
+                    <div id="scanStatus" class="status-item loading">Scanning Face Matrix...</div>
+                    <div id="livenessStatus" class="status-item pending">Awaiting Liveness Detection</div>
+                    <div id="successStatus" class="status-item pending">Cryptographic Handshake</div>
+                </div>
+
+                <button id="biometricNextBtn" class="btn btn-green disabled" disabled onclick="navigateTo('screenDashboard'); stopWebcam();">
+                    Proceed to Ballot Node
+                </button>
+            </div>
+        </section>
+
+        <!-- ================= SCREEN 3: VOTING DASHBOARD ================= -->
+        <section id="screenDashboard" class="dashboard-panel">
+            <!-- Top Dashboard Bar -->
+            <header class="dash-header glass-card">
+                <div class="user-meta">
+                    <span class="status-dot green"></span>
+                    <div>
+                        <p class="node-id">VOTER NODE: VERIFIED</p>
+                        <small id="walletAddr">Wallet: Connecting...</small>
+                    </div>
+                </div>
+                <div class="timer-box">
+                    <small>BALLOT CLOSES IN</small>
+                    <div id="countdownTimer">59:54</div>
+                </div>
+            </header>
+
+            <div class="dashboard-main-title">
+                <h2>General Election Ballot</h2>
+                <p>Select one candidate. Your selection will be signed cryptographically and distributed across nodes.</p>
+            </div>
+
+            <!-- Candidate Grid Layout -->
+            <div class="candidates-grid">
+                <!-- Card 1 -->
+                <div class="candidate-card glass-card">
+                    <div class="profile-area">
+                        <div class="avatar-placeholder">AV</div>
+                        <div class="party-seal">☤</div>
+                    </div>
+                    <h4>Alice Vance</h4>
+                    <p class="party-name">Democracy Party Alliance</p>
+                    <button class="btn btn-vote" onclick="castVoteFor('Alice Vance')">Cast Signed Ballot</button>
+                </div>
+
+                <!-- Card 2 -->
+                <div class="candidate-card glass-card">
+                    <div class="profile-area">
+                        <div class="avatar-placeholder color-b">BM</div>
+                        <div class="party-seal">⚙</div>
+                    </div>
+                    <h4>Bob Miller</h4>
+                    <p class="party-name">Liberty Technical Alliance</p>
+                    <button class="btn btn-vote" onclick="castVoteFor('Bob Miller')">Cast Signed Ballot</button>
+                </div>
+
+                <!-- Card 3 -->
+                <div class="candidate-card glass-card">
+                    <div class="profile-area">
+                        <div class="avatar-placeholder color-c">CS</div>
+                        <div class="party-seal">❖</div>
+                    </div>
+                    <h4>Charlie Song</h4>
+                    <p class="party-name">Green Future Framework</p>
+                    <button class="btn btn-vote" onclick="castVoteFor('Charlie Song')">Cast Signed Ballot</button>
+                </div>
+            </div>
+
+            <div class="blockchain-footer">
+                <span>🛡️ Decentralized Security Protocol Active</span>
+                <span>Blocks Settled: #884,129</span>
+            </div>
+        </section>
+
+        <!-- ================= SCREEN 4: CONFIRMATION ================= -->
+        <section id="screenConfirmation" class="auth-panel">
+            <div class="glass-card success-card">
+                <div class="success-ring">
+                    <div class="success-check">✓</div>
+                </div>
+                
+                <h3>Ballot Recorded Globally</h3>
+                <p class="card-desc">Your vote has been mined, locked with SHA-256 block linking, and successfully verified.</p>
+                
+                <!-- Digital Receipt Element -->
+                <div class="receipt-box">
+                    <div class="receipt-row">
+                        <span>Transaction Status</span>
+                        <span class="txt-neon-green">SUCCESS // CONFIRMED</span>
+                    </div>
+                    <div class="receipt-row">
+                        <span>Target Candidate</span>
+                        <span id="receiptCandidate" class="txt-white">--</span>
+                    </div>
+                    <div class="receipt-row vertical">
+                        <span>Genesis Block Chain Hash</span>
+                        <div id="txHash" class="hash-display">0xbc78...fa22</div>
+                    </div>
+                </div>
+
+                <button class="btn btn-outline" onclick="window.location.reload();">
+                    Terminate Session & Logout
+                </button>
+            </div>
+        </section>
+
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
